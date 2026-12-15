@@ -4,6 +4,7 @@ O site é da Glic Games e reúne todos os jogos. Cada jogo tem uma página e, qu
 existem, os seus Termos de Uso e Política de Privacidade. Os textos legais vêm prontos de
 cada jogo (fontes/legal/<jogo>/*.md), exportados pelo próprio repositório do jogo:
   Battle World: python3 tools/legal/exportar_para_site.py <este repositório>/fontes/legal/battle-world
+  MySquad: python3 ferramentas/legal/exportar_para_site.py <este repositório>/fontes/legal/mysquad
 
 Uso: python3 ferramentas/gerar_site.py
 """
@@ -78,7 +79,7 @@ Mande um e-mail para contato@glicgames.com.br com o assunto **Excluir conta do B
         'id': 'mysquad',
         'nome': 'MySquad 2027',
         'subtitulo': 'Football Career',
-        'situacao': 'Em desenvolvimento',
+        'situacao': 'Em breve na Google Play',
         'plataformas': 'Android e PC',
         'capa': 'mysquad-capa.png',
         'capa_alt': 'MySquad 2027, Football Career',
@@ -88,8 +89,38 @@ Mande um e-mail para contato@glicgames.com.br com o assunto **Excluir conta do B
         'destaques': [
             'Para Android e PC.',
             'Clubes e jogadores fictícios.',
+            'Campeonatos online com os amigos, por código de convite.',
+            'Grátis com anúncios. A assinatura mensal tira os anúncios.',
         ],
-        'excluir_conta': 'https://mysquad.glicgames.com.br/excluir-conta',
+        # Página própria no site (não depende do servidor do jogo): exigência do Google Play para app com conta.
+        'excluir_conta': 'excluir-conta',
+        'exclusao': '''# Excluir a conta do MySquad 2027
+
+MySquad 2027 é um jogo da Glic Games. Você pode excluir a sua conta e os dados ligados a ela de duas formas.
+
+## Pelo jogo
+
+Nas **Configurações** (no menu inicial ou na engrenagem do jogo), no cartão **Conta e assinatura**, toque em **Excluir conta**. A conta e os dados dela saem do servidor do jogo na hora.
+
+## Sem o jogo instalado
+
+Mande um e-mail para contato@glicgames.com.br com o assunto **Excluir conta do MySquad**, a partir do mesmo e-mail Google usado para entrar no jogo. Confirmamos o pedido e apagamos a conta em até 30 dias.
+
+## O que é apagado
+
+- A conta no servidor do jogo: assinatura e compras guardadas nela, uso do narrador e a lista dos seus campeonatos.
+- O cadastro do login do jogo (e-mail e identificador da conta Google no Firebase Authentication).
+
+## O que fica guardado
+
+- O código das compras feitas pelo Google Play, para impedir que a mesma compra seja usada em outra conta.
+- Nos campeonatos online de que você participou, o apelido e as jogadas continuam no registro do campeonato, para os outros técnicos seguirem jogando.
+- O que a lei obrigar a manter, pelo prazo da lei.
+
+A carreira jogada no aparelho fica no próprio aparelho e sai com a desinstalação do app.
+
+**A exclusão da conta não cancela uma assinatura do Google Play.** Para parar de pagar, cancele a assinatura no app da Play Store, em Pagamentos e assinaturas.
+''',
     },
 ]
 
