@@ -46,7 +46,33 @@ JOGOS = [
             'Online: partida rápida ou completa, ou uma sala com código para jogar com os amigos.',
             'Grátis com anúncios. O VIP é uma assinatura mensal: online sem energia e sem anúncios.',
         ],
-        'excluir_conta': 'https://bw.glicgames.com.br/excluir-conta',
+        # Página própria no site (não depende do servidor do jogo): exigência do Google Play para app com conta.
+        'excluir_conta': 'excluir-conta',
+        'exclusao': '''# Excluir a conta do Battle World
+
+Battle World é um jogo da Glic Games. Você pode excluir a sua conta e os dados ligados a ela de duas formas.
+
+## Pelo jogo
+
+No menu do jogo, toque em **Conta** e depois em **Excluir conta**. A conta e os dados dela saem do servidor do jogo na hora.
+
+## Sem o jogo instalado
+
+Mande um e-mail para contato@glicgames.com.br com o assunto **Excluir conta do Battle World**, a partir do mesmo e-mail Google usado para entrar no jogo. Confirmamos o pedido e apagamos a conta em até 30 dias.
+
+## O que é apagado
+
+- A conta no servidor do jogo: energia, VIP e as compras guardadas nela.
+- O cadastro do login do jogo (e-mail e identificador da conta Google no Firebase Authentication).
+
+## O que fica guardado
+
+- O código das compras feitas pelo Google Play, para impedir que a mesma compra seja usada em outra conta.
+- Registros de punição de quem foi banido, para impedir contas novas.
+- O que a lei obrigar a manter, pelo prazo da lei.
+
+**A exclusão da conta não cancela uma assinatura do Google Play.** Para parar de pagar, cancele a assinatura no app da Play Store, em Pagamentos e assinaturas.
+''',
     },
     {
         'id': 'mysquad',
@@ -207,7 +233,10 @@ def legal_docs(jogo):
 
 def doc_links(jogo, base):
     itens = [f'<li><a href="{base}{doc}">{titulo}</a></li>' for doc, titulo in legal_docs(jogo)]
-    itens.append(f'<li><a href="{jogo["excluir_conta"]}">Excluir a conta</a></li>')
+    destino = jogo['excluir_conta']
+    if not destino.startswith('https://'):
+        destino = base + destino
+    itens.append(f'<li><a href="{destino}">Excluir a conta</a></li>')
     return '<ul class="links">' + ''.join(itens) + '</ul>'
 
 
@@ -305,6 +334,18 @@ for jogo in JOGOS:
                  f'\n<ul class="links"><li><a href="./">{E(jogo["nome"])}</a></li>' +
                  ''.join(f'<li><a href="{d}">{t}</a></li>' for d, t in docs) + '</ul>\n</section>')
         write(f'{jogo["id"]}/{doc}.html', page(f'{titulo} do {jogo["nome"]} · Glic Games', corpo, depth=1))
+
+# Exclusão de conta, para os jogos que têm a página aqui.
+for jogo in JOGOS:
+    if jogo.get('exclusao'):
+        corpo = ('<section class="doc">\n' + markdown(jogo['exclusao']) +
+                 f'\n<ul class="links"><li><a href="./">{E(jogo["nome"])}</a></li>' +
+                 ''.join(f'<li><a href="{d}">{t}</a></li>' for d, t in legal_docs(jogo)) + '</ul>\n</section>')
+        write(f'{jogo["id"]}/excluir-conta.html',
+              page(f'Excluir a conta do {jogo["nome"]} · Glic Games', corpo, depth=1))
+
+# app-ads.txt na raiz do site informado na ficha da loja (AdMob, conta pub-3127793118659038).
+write('app-ads.txt', 'google.com, pub-3127793118659038, DIRECT\n')
 
 write('404.html', page('Página não encontrada · Glic Games',
                        '<section class="doc"><h1>Página não encontrada</h1><p><a href="/">Voltar ao início</a></p></section>'))
