@@ -40,6 +40,10 @@ h2.section { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; 
 .button { display: inline-block; align-self: flex-start; margin-top: auto; padding: 10px 18px; border-radius: 10px; background: var(--cobalt);
   color: #FFFFFF; text-decoration: none; font-weight: 700; }
 .button:hover { background: #2D49DB; color: #FFFFFF; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.buttons .button { margin-top: 0; }
+.button.play { background: var(--gold); color: #10161B; }
+.button.play:hover { background: #F0C94A; color: #10161B; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
 .panel p { margin: 4px 0; }
 .panel h3 { margin: 18px 0 6px; font-size: 18px; }
@@ -72,19 +76,19 @@ footer p { margin: 4px 0; }
 <article class="game">
 <a href="/battle-world/"><img class="banner" src="/battle-world/capa.jpg" alt="Battle World, estratégia de conquista mundial" width="1024" height="500"></a>
 <div class="body">
-<div class="tags"><span class="tag gold">Em breve na Google Play</span><span class="tag">Android</span></div>
+<div class="tags"><span class="tag gold">Em breve na Google Play</span><span class="tag">Android e navegador</span></div>
 <h3>Battle World</h3>
 <p>Estratégia de conquista de territórios num mapa-múndi, para até 6 jogadores: contra a IA, com amigos no mesmo aparelho ou online.</p>
-<a class="button" href="/battle-world/">Conhecer o Battle World</a>
+<div class="buttons"><a class="button play" href="/battle-world/jogar/">Jogar no navegador</a><a class="button" href="/battle-world/">Conhecer o Battle World</a></div>
 </div>
 </article>
 <article class="game">
 <a href="/mysquad/"><img class="banner" src="/mysquad/capa.jpg" alt="MySquad 2027, Football Career" width="1024" height="500"></a>
 <div class="body">
-<div class="tags"><span class="tag gold">Em breve na Google Play</span><span class="tag">Android e PC</span></div>
+<div class="tags"><span class="tag gold">Em breve na Google Play</span><span class="tag">Android, PC e navegador</span></div>
 <h3>MySquad 2027</h3>
 <p>Manager de futebol: escale o time, defina a tática e leve o seu clube pela temporada.</p>
-<a class="button" href="/mysquad/">Conhecer o MySquad 2027</a>
+<div class="buttons"><a class="button play" href="/mysquad/jogar/">Jogar no navegador</a><a class="button" href="/mysquad/">Conhecer o MySquad 2027</a></div>
 </div>
 </article>
 </div>

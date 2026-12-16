@@ -40,6 +40,10 @@ h2.section { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; 
 .button { display: inline-block; align-self: flex-start; margin-top: auto; padding: 10px 18px; border-radius: 10px; background: var(--cobalt);
   color: #FFFFFF; text-decoration: none; font-weight: 700; }
 .button:hover { background: #2D49DB; color: #FFFFFF; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.buttons .button { margin-top: 0; }
+.button.play { background: var(--gold); color: #10161B; }
+.button.play:hover { background: #F0C94A; color: #10161B; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
 .panel p { margin: 4px 0; }
 .panel h3 { margin: 18px 0 6px; font-size: 18px; }
@@ -67,9 +71,10 @@ footer p { margin: 4px 0; }
 </section>
 <section class="doc">
 <h1>MySquad 2027: Football Career</h1>
-<div class="tags"><span class="tag gold">Em breve na Google Play</span><span class="tag">Android e PC</span></div>
+<div class="tags"><span class="tag gold">Em breve na Google Play</span><span class="tag">Android, PC e navegador</span></div>
 <p>Manager de futebol com clubes e jogadores fictícios. Escale o time, defina a tática, acompanhe as partidas e a tabela e negocie no mercado.</p>
-<ul class="features"><li>Para Android e PC.</li><li>Clubes e jogadores fictícios.</li><li>Campeonatos online com os amigos, por código de convite.</li><li>Grátis com anúncios. A assinatura mensal tira os anúncios.</li></ul>
+<ul class="features"><li>Para Android, PC e navegador.</li><li>Clubes e jogadores fictícios.</li><li>Campeonatos online com os amigos, por código de convite.</li><li>Grátis com anúncios. A assinatura mensal tira os anúncios.</li></ul>
+<p>No navegador: a carreira completa, sem instalar nada. Ela fica salva no próprio navegador; limpar os dados do site apaga a carreira. Os campeonatos online ficam no app.</p><div class="buttons"><a class="button play" href="/mysquad/jogar/">Jogar no navegador</a></div>
 <h2>Documentos e conta</h2>
 <ul class="links"><li><a href="privacidade">Política de Privacidade</a></li><li><a href="termos">Termos de Uso</a></li><li><a href="excluir-conta">Excluir a conta</a></li></ul>
 <h2>Suporte</h2>

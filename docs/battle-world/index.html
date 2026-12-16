@@ -40,6 +40,10 @@ h2.section { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; 
 .button { display: inline-block; align-self: flex-start; margin-top: auto; padding: 10px 18px; border-radius: 10px; background: var(--cobalt);
   color: #FFFFFF; text-decoration: none; font-weight: 700; }
 .button:hover { background: #2D49DB; color: #FFFFFF; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.buttons .button { margin-top: 0; }
+.button.play { background: var(--gold); color: #10161B; }
+.button.play:hover { background: #F0C94A; color: #10161B; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
 .panel p { margin: 4px 0; }
 .panel h3 { margin: 18px 0 6px; font-size: 18px; }
@@ -67,9 +71,10 @@ footer p { margin: 4px 0; }
 </section>
 <section class="doc">
 <h1>Battle World</h1>
-<div class="tags"><span class="tag gold">Em breve na Google Play</span><span class="tag">Android</span></div>
+<div class="tags"><span class="tag gold">Em breve na Google Play</span><span class="tag">Android e navegador</span></div>
 <p>Estratégia de conquista de territórios num mapa-múndi. Monte seus exércitos, ataque nos dados e conquiste continentes.</p>
 <ul class="features"><li>Até 6 jogadores por partida.</li><li>Contra a IA ou com amigos passando o celular, sem internet.</li><li>Online: partida rápida ou completa, ou uma sala com código para jogar com os amigos.</li><li>Grátis com anúncios. O VIP é uma assinatura mensal: online sem energia e sem anúncios.</li></ul>
+<p>No navegador: contra a IA ou com amigos no mesmo computador, sem instalar nada. O online no navegador vem depois.</p><div class="buttons"><a class="button play" href="/battle-world/jogar/">Jogar no navegador</a></div>
 <h2>Documentos e conta</h2>
 <ul class="links"><li><a href="privacidade">Política de Privacidade</a></li><li><a href="termos">Termos de Uso</a></li><li><a href="excluir-conta">Excluir a conta</a></li></ul>
 <h2>Suporte</h2>

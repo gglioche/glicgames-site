@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><defs></defs>
+    <path d="M8 200 C10 168 34 150 70 143 L130 143 C166 150 190 168 192 200 Z" fill="#4d5a3c" stroke="#141a1f" stroke-width="2.4"/>
+    <path d="M150 152 C172 162 186 178 190 200 L150 200 Z" fill="#3a442d" opacity="0.55"/>
+    <path d="M70 143 L100 176 L130 143 L120 140 L100 160 L80 140 Z" fill="#455136" stroke="#141a1f" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M60 160 L72 156 L74 176 L62 180 Z" fill="#7a1f2b" stroke="#141a1f" stroke-width="2"/><path d="M84 118 L84 146 C92 156 108 156 116 146 L116 118 Z" fill="#6e4a32" stroke="#141a1f" stroke-width="2.4"/>
+    <path d="M84 128 C94 138 106 138 116 128 L116 140 C106 146 94 146 84 140 Z" fill="#563a27"/>
+    <ellipse cx="66" cy="94" rx="7" ry="10" fill="#6e4a32" stroke="#141a1f" stroke-width="2.4"/>
+    <ellipse cx="134" cy="94" rx="7" ry="10" fill="#6e4a32" stroke="#141a1f" stroke-width="2.4"/>
+    <path d="M66 88 C66 58 82 46 100 46 C118 46 134 58 134 88 C134 110 128 124 116 131 C108 136 92 136 84 131 C72 124 66 110 66 88 Z" fill="#6e4a32" stroke="#141a1f" stroke-width="2.4"/>
+    <path d="M118 60 C130 70 133 88 131 104 C128 120 118 130 106 133 C120 120 124 98 118 60 Z" fill="#5a3d29" opacity="0.6"/>
+    <path d="M78 77 L94 81" stroke="#120c08" stroke-width="4" stroke-linecap="round"/>
+    <path d="M106 81 L122 77" stroke="#120c08" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="86" cy="90" rx="4.2" ry="3.4" fill="#1b1410"/>
+    <ellipse cx="114" cy="90" rx="4.2" ry="3.4" fill="#1b1410"/>
+    <circle cx="87.4" cy="89" r="1.2" fill="#ffffff" opacity="0.8"/>
+    <circle cx="115.4" cy="89" r="1.2" fill="#ffffff" opacity="0.8"/>
+    <path d="M100 92 C98 102 96 106 99 108 L104 108" fill="none" stroke="#4d3423" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M90 119 C96 121 104 121 110 119" fill="none" stroke="#3d291c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M62 74 C58 54 74 38 104 38 C134 38 150 52 146 66 C140 74 120 70 100 72 C84 74 70 78 62 74 Z" fill="#7a1f2b" stroke="#141a1f" stroke-width="2.4"/>
+    <path d="M64 74 C80 68 118 66 140 70" stroke="#4f141c" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M128 46 C142 50 150 58 146 66" stroke="#954c55" stroke-width="3" fill="none"/>
+    <path d="M78 56 L86 50 L94 56 L92 66 L80 66 Z" fill="#d9b44a" stroke="#141a1f" stroke-width="1.6"/></svg>

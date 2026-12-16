@@ -6,6 +6,9 @@ cada jogo (fontes/legal/<jogo>/*.md), exportados pelo próprio repositório do j
   Battle World: python3 tools/legal/exportar_para_site.py <este repositório>/fontes/legal/battle-world
   MySquad: python3 ferramentas/legal/exportar_para_site.py <este repositório>/fontes/legal/mysquad
 
+Versão de navegador (16/12/2026): o build web de cada jogo fica em web/<jogo>/ (gerado no repositório do jogo
+com --base-href /<jogo>/jogar/) e é copiado para docs/<jogo>/jogar/.
+
 Uso: python3 ferramentas/gerar_site.py
 """
 
@@ -34,7 +37,7 @@ JOGOS = [
         'id': 'battle-world',
         'nome': 'Battle World',
         'situacao': 'Em breve na Google Play',
-        'plataformas': 'Android',
+        'plataformas': 'Android e navegador',
         'capa': 'battle-world-capa.png',
         'capa_alt': 'Battle World, estratégia de conquista mundial',
         'resumo': 'Estratégia de conquista de territórios num mapa-múndi, para até 6 jogadores: contra a IA, '
@@ -47,6 +50,9 @@ JOGOS = [
             'Online: partida rápida ou completa, ou uma sala com código para jogar com os amigos.',
             'Grátis com anúncios. O VIP é uma assinatura mensal: online sem energia e sem anúncios.',
         ],
+        # Navegador: o que já funciona lá (16/12/2026).
+        'navegador': 'No navegador: contra a IA ou com amigos no mesmo computador, sem instalar nada. O online no '
+                     'navegador vem depois.',
         # Página própria no site (não depende do servidor do jogo): exigência do Google Play para app com conta.
         'excluir_conta': 'excluir-conta',
         'exclusao': '''# Excluir a conta do Battle World
@@ -80,18 +86,20 @@ Mande um e-mail para contato@glicgames.com.br com o assunto **Excluir conta do B
         'nome': 'MySquad 2027',
         'subtitulo': 'Football Career',
         'situacao': 'Em breve na Google Play',
-        'plataformas': 'Android e PC',
+        'plataformas': 'Android, PC e navegador',
         'capa': 'mysquad-capa.png',
         'capa_alt': 'MySquad 2027, Football Career',
         'resumo': 'Manager de futebol: escale o time, defina a tática e leve o seu clube pela temporada.',
         'descricao': 'Manager de futebol com clubes e jogadores fictícios. Escale o time, defina a tática, acompanhe '
                      'as partidas e a tabela e negocie no mercado.',
         'destaques': [
-            'Para Android e PC.',
+            'Para Android, PC e navegador.',
             'Clubes e jogadores fictícios.',
             'Campeonatos online com os amigos, por código de convite.',
             'Grátis com anúncios. A assinatura mensal tira os anúncios.',
         ],
+        'navegador': 'No navegador: a carreira completa, sem instalar nada. Ela fica salva no próprio navegador; '
+                     'limpar os dados do site apaga a carreira. Os campeonatos online ficam no app.',
         # Página própria no site (não depende do servidor do jogo): exigência do Google Play para app com conta.
         'excluir_conta': 'excluir-conta',
         'exclusao': '''# Excluir a conta do MySquad 2027
@@ -159,6 +167,10 @@ h2.section { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; 
 .button { display: inline-block; align-self: flex-start; margin-top: auto; padding: 10px 18px; border-radius: 10px; background: var(--cobalt);
   color: #FFFFFF; text-decoration: none; font-weight: 700; }
 .button:hover { background: #2D49DB; color: #FFFFFF; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.buttons .button { margin-top: 0; }
+.button.play { background: var(--gold); color: #10161B; }
+.button.play:hover { background: #F0C94A; color: #10161B; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
 .panel p { margin: 4px 0; }
 .panel h3 { margin: 18px 0 6px; font-size: 18px; }
@@ -271,6 +283,12 @@ def doc_links(jogo, base):
     return '<ul class="links">' + ''.join(itens) + '</ul>'
 
 
+def botao_jogar(jogo):
+    if not jogo.get('jogar'):
+        return ''
+    return f'<a class="button play" href="/{jogo["id"]}/jogar/">Jogar no navegador</a>'
+
+
 def nome_completo(jogo):
     return jogo['nome'] + (f': {jogo["subtitulo"]}' if jogo.get('subtitulo') else '')
 
@@ -287,6 +305,10 @@ icone.resize((64, 64), Image.LANCZOS).save(os.path.join(SAIDA, 'favicon.png'))
 icone.resize((180, 180), Image.LANCZOS).save(os.path.join(SAIDA, 'apple-touch-icon.png'))
 for jogo in JOGOS:
     os.makedirs(os.path.join(SAIDA, jogo['id']))
+    web = os.path.join(RAIZ, 'web', jogo['id'])
+    jogo['jogar'] = os.path.isfile(os.path.join(web, 'index.html'))
+    if jogo['jogar']:
+        shutil.copytree(web, os.path.join(SAIDA, jogo['id'], 'jogar'))
     Image.open(os.path.join(img, jogo['capa'])).convert('RGB').save(os.path.join(SAIDA, jogo['id'], 'capa.jpg'), quality=86)
 
 # Início.
@@ -298,7 +320,7 @@ for jogo in JOGOS:
 <div class="tags"><span class="tag gold">{E(jogo['situacao'])}</span><span class="tag">{E(jogo['plataformas'])}</span></div>
 <h3>{E(jogo['nome'])}</h3>
 <p>{E(jogo['resumo'])}</p>
-<a class="button" href="/{jogo['id']}/">Conhecer o {E(jogo['nome'])}</a>
+<div class="buttons">{botao_jogar(jogo)}<a class="button" href="/{jogo['id']}/">Conhecer o {E(jogo['nome'])}</a></div>
 </div>
 </article>""")
 inicio = f"""<section class="hero">
@@ -342,6 +364,8 @@ for jogo in JOGOS:
     docs = legal_docs(jogo)
     destaques = ''.join(f'<li>{E(d)}</li>' for d in jogo['destaques'])
     aviso = '' if docs else '<p>Termos de Uso e Política de Privacidade publicados aqui antes do lançamento.</p>'
+    navegador = (f'<p>{E(jogo["navegador"])}</p><div class="buttons">{botao_jogar(jogo)}</div>'
+                 if jogo.get('jogar') else '')
     corpo = f"""<section class="cover">
 <img src="capa.jpg" alt="{E(jogo['capa_alt'])}" width="1024" height="500">
 </section>
@@ -350,6 +374,7 @@ for jogo in JOGOS:
 <div class="tags"><span class="tag gold">{E(jogo['situacao'])}</span><span class="tag">{E(jogo['plataformas'])}</span></div>
 <p>{E(jogo['descricao'])}</p>
 <ul class="features">{destaques}</ul>
+{navegador}
 <h2>Documentos e conta</h2>
 {aviso}{doc_links(jogo, '')}
 <h2>Suporte</h2>
