@@ -163,6 +163,7 @@ if os.environ.get('COMUNIDADE_EMULADOR'):
     CSP = CSP.replace("connect-src 'self'", "connect-src 'self' http://127.0.0.1:9099 http://127.0.0.1:8080 http://127.0.0.1:9199 http://127.0.0.1:8766")
 
 STYLE_COMUNIDADE = """
+[hidden] { display: none !important; }
 .cm-barra { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0 16px; }
 .cm-menu { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; }
 .cm-nav { font-weight: 700; text-decoration: none; }
