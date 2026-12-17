@@ -30,7 +30,8 @@ conta g.c.glioche@gmail.com do Gabriel. Para ligar as imagens: itens 1, 3, 4 (st
 ## Proteções (o que as regras garantem)
 
 - Ler é público só para o que está publicado; data de nascimento, vínculo e uso só para o titular, o responsável e a moderação.
-- Links bloqueados; palavras de download, contato fora da comunidade e base real mandam o texto para análise
+- Links permitidos desde 17/12/2026 (viram links clicáveis com `rel="nofollow ugc noopener noreferrer"`, só http e https);
+  palavras de download, contato fora da comunidade (inclusive wa.me e t.me) e base real mandam o texto para análise
   (padrões iguais em `src/filtros.js` e nas regras; o teste confere).
 - Espera de 60 s entre posts e 15 s entre respostas.
 - Menor de 18 só posta e responde com responsável ligado e com a permissão dele; o tempo esgotado bloqueia o envio.

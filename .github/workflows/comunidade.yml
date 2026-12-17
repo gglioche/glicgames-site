@@ -1,0 +1,31 @@
+# Testes da Comunidade (17/12/2026): regras do Firebase no emulador e ponta a ponta no Chrome sem tela.
+# Roda quando comunidade/ ou os textos da comunidade mudam, em qualquer branch, e à mão. Não publica nada:
+# o site continua sendo servido pelo GitHub Pages a partir de docs/ no main.
+name: Comunidade
+
+on:
+  push:
+    paths: ['comunidade/**', 'fontes/comunidade/**', 'ferramentas/gerar_site.py', '.github/workflows/comunidade.yml']
+  workflow_dispatch:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: comunidade
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install pillow
+      - run: npm install --no-audit --no-fund
+      - name: Regras no emulador
+        run: ./testar.sh
+      - name: Ponta a ponta no Chrome sem tela
+        run: ./testar-navegador.sh

@@ -31,7 +31,7 @@ O código só serve uma vez. Se alguém que não é você usou o código, o meno
 ## Como a comunidade protege os menores
 
 - Não há mensagens privadas: toda conversa é pública e moderada.
-- Links são bloqueados, e pedidos de contato fora da comunidade (WhatsApp, Discord, redes sociais, telefone) ficam em análise antes de aparecer.
+- Links são permitidos (levam a outros sites); pedidos de contato fora da comunidade (WhatsApp, Discord, redes sociais, telefone, inclusive por link) ficam em análise antes de aparecer.
 - Não há notificações, rolagem infinita nem recomendações personalizadas.
 - A data de nascimento não aparece para outros usuários, e o envio de imagens está desligado.
 - Casos de assédio ou exploração são removidos, a conta é suspensa e as autoridades são comunicadas.

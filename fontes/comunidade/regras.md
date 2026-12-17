@@ -1,7 +1,7 @@
 <!-- Rascunho da Glic Games, versão 2026-12-16. REVISÃO JURÍDICA PENDENTE antes de divulgar a comunidade. -->
 # Regras da Comunidade
 
-Versão 2026-12-16.
+Versão 2026-12-16 (17/12/2026: links passam a ser permitidos, regra 5).
 
 As comunidades do MySquad 2027 e do Battle World são para conversar sobre os jogos: táticas, dúvidas, sugestões, campeonatos e histórias de partidas. Valem para posts, respostas, imagens e apelidos.
 
@@ -23,7 +23,7 @@ Só poste o que você tem direito de usar. Não publique nem indique onde conseg
 
 ## 5. Links, arquivos e contato fora da comunidade
 
-Links e endereços de site são bloqueados. Não peça nem ofereça contato fora da comunidade (WhatsApp, Discord, redes sociais, telefone) e não indique onde baixar arquivos. Textos que citam essas coisas passam por análise antes de aparecer.
+Links são permitidos. Eles levam a outros sites, que a Glic Games não controla. Não peça nem ofereça contato fora da comunidade (WhatsApp, Discord, redes sociais, telefone, inclusive por link) e não indique nem coloque link para baixar arquivos. Textos e links que citam essas coisas passam por análise antes de aparecer.
 
 ## 6. Golpe, propaganda e spam
 

@@ -143,7 +143,6 @@ function remover(mod, jogo, colecao, id, autor, reg = 'reg1', comAviso = true) {
 
 test('padrões das regras iguais aos do site', () => {
   const ler = (nome) => regrasFirestore.match(new RegExp(`function ${nome}\\(\\) \\{\\s*return '([^']*)';`))[1];
-  assert.equal(ler('padraoLink'), filtros.PADRAO_LINK);
   assert.equal(ler('padraoRetido'), filtros.PADRAO_RETIDO);
   assert.equal(ler('padraoApelido'), filtros.PADRAO_APELIDO);
   assert.equal(ler('padraoApelidoReservado'), filtros.PADRAO_APELIDO_RESERVADO);
@@ -152,13 +151,17 @@ test('padrões das regras iguais aos do site', () => {
 });
 
 test('filtros do site', () => {
-  for (const t of ['veja www.site', 'https://x', 'bit.ly/abc', 'baixa em mega.nz', 'fulano@gmail.com', 'discord.gg/xx', 'VISITE SITE.COM.BR']) {
-    assert.ok(filtros.temLink(t), t);
+  // Links permitidos (17/12/2026): viram pedaços clicáveis, só http(s) e www.
+  assert.deepEqual(filtros.partesDoTexto('veja https://exemplo.com/tatica?x=1. Boa!'),
+    [{ texto: 'veja ' }, { link: 'https://exemplo.com/tatica?x=1', texto: 'https://exemplo.com/tatica?x=1' }, { texto: '. Boa!' }]);
+  assert.deepEqual(filtros.partesDoTexto('(www.glicgames.com.br)'),
+    [{ texto: '(' }, { link: 'https://www.glicgames.com.br/', texto: 'www.glicgames.com.br' }, { texto: ')' }]);
+  for (const t of ['javascript:alert(1)', 'Ganhei 3.5 pontos', 'Ex.: 4-4-2', 'http://semponto', 'data:text/html,oi']) {
+    assert.ok(filtros.partesDoTexto(t).every((p) => !p.link), t);
   }
-  for (const t of ['Ganhei 3.5 pontos', 'Ex.: 4-4-2', 'fim de jogo.', 'Placar 2x1. Comemorei']) {
-    assert.ok(!filtros.temLink(t), t);
-  }
-  for (const t of ['onde acho a base real?', 'me chama no whats', 'tem patch?', 'meu número 21 98765-4321', 'manda o pix']) {
+  assert.deepEqual(filtros.partesDoTexto(''), []);
+  for (const t of ['onde acho a base real?', 'me chama no whats', 'tem patch?', 'meu número 21 98765-4321', 'manda o pix',
+    'grupo em t.me/glic', 'fala comigo: wa.me/5521999999999', 'entra no discord.gg/xx', 'baixa em mega.nz/abc']) {
     assert.ok(filtros.vaiParaAnalise(t), t);
   }
   for (const t of ['joguei no pixel 7', 'base de dados fictícia', 'melhor tática 4-3-3']) {
@@ -226,9 +229,13 @@ test('post: intervalo de 60 s entre envios', async () => {
   await assertFails(postar('ana', 'p2'));
 });
 
-test('post: link recusado; palavra retida vai para análise', async () => {
+test('post: link aceito; palavra retida vai para análise', async () => {
+  await criarConta('bia');
+  await assertSucceeds(postar('bia', 'p0', { texto: 'minha tática: https://www.exemplo.com/4-4-2' }));
+  await criarConta('cris');
+  await assertFails(postar('cris', 'p2', { texto: 'grupo em t.me/glic' }));
+  await assertSucceeds(postar('cris', 'p2', { texto: 'grupo em t.me/glic', status: 'em_analise' }));
   await criarConta('ana');
-  await assertFails(postar('ana', 'p1', { texto: 'baixe em www.exemplo.com' }));
   await assertFails(postar('ana', 'p1', { texto: 'quem tem a base real?' }));
   await assertSucceeds(postar('ana', 'p1', { texto: 'quem tem a base real?', status: 'em_analise' }));
   await assertFails(getDoc(doc(db(null), 'comunidades/mysquad/posts/p1')));

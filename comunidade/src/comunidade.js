@@ -8,8 +8,15 @@ import {
   tempoEsgotado, esperaEnvio, hojeBR, mensagemErro, registrar, isca,
 } from './base.js';
 import { JOGOS, LIMITES, TERMOS } from './config.js';
-import { temLink, vaiParaAnalise, erroApelido, MOTIVOS_DENUNCIA } from './filtros.js';
+import { partesDoTexto, vaiParaAnalise, erroApelido, MOTIVOS_DENUNCIA } from './filtros.js';
 import { campoImagens, enviarImagens } from './imagens.js';
+
+// Texto com os endereços clicáveis (abrem em outra aba, sem passar quem indicou e sem dar crédito de busca).
+function comLinks(texto) {
+  return partesDoTexto(texto).map((p) => (p.link
+    ? h('a', { href: p.link, target: '_blank', rel: 'nofollow ugc noopener noreferrer' }, p.texto)
+    : p.texto));
+}
 
 const ROTULO_STATUS = { em_analise: 'Em análise', removido: 'Removido pela moderação', apagado: 'Apagado' };
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -195,8 +202,7 @@ export function iniciarComunidade(raiz) {
   function verificador(campos, caixa) {
     const atualizar = () => {
       const t = campos.map((c) => c.value).join('\n');
-      if (temLink(t)) aviso(caixa, 'Links e endereços de site não são permitidos. Se não é um link, coloque um espaço depois do ponto.');
-      else if (vaiParaAnalise(t)) aviso(caixa, 'Este texto vai para análise da moderação antes de aparecer (cita download, contato fora da comunidade, base com dados reais ou parecido).', 'info');
+      if (vaiParaAnalise(t)) aviso(caixa, 'Este texto vai para análise da moderação antes de aparecer (cita download, contato fora da comunidade, base com dados reais ou parecido).', 'info');
       else aviso(caixa, '');
     };
     campos.forEach((c) => c.addEventListener('input', atualizar));
@@ -225,7 +231,7 @@ export function iniciarComunidade(raiz) {
     const form = h('form', { class: 'panel cm-form', novalidate: true },
       h('h2', {}, 'Novo post'),
       h('p', { class: 'cm-muted' }, 'Antes de postar, leia as ', h('a', { href: '/comunidade/regras', target: '_blank' }, 'Regras'),
-        '. Não poste links, arquivos, dados pessoais nem conteúdo de terceiros sem autorização (como bases com nomes ou imagens reais).'),
+        '. Pode colocar links. Não indique onde baixar arquivos nem poste dados pessoais ou conteúdo de terceiros sem autorização (como bases com nomes ou imagens reais).'),
       h('label', { for: 'cm-titulo' }, 'Título'), titulo, contadorTexto(titulo, LIMITES.tituloMax),
       h('label', { for: 'cm-texto' }, 'Texto'), texto, contadorTexto(texto, LIMITES.textoMax),
       filtro, anexos.el,
@@ -239,7 +245,6 @@ export function iniciarComunidade(raiz) {
       const x = texto.value.trim();
       if (t.length < 3) return aviso(msg, 'O título precisa de pelo menos 3 caracteres.');
       if (!x) return aviso(msg, 'Escreva o texto do post.');
-      if (temLink(`${t}\n${x}`)) return aviso(msg, 'Tire os links antes de publicar.');
       const espera = esperaEnvio(c, LIMITES.intervaloPost);
       if (espera) return aviso(msg, `Aguarde ${espera} segundos para postar de novo.`);
       executar(enviar, msg, async () => {
@@ -307,7 +312,7 @@ export function iniciarComunidade(raiz) {
           p.status !== 'publicado' ? h('span', { class: 'tag' }, ROTULO_STATUS[p.status] || p.status) : null),
         p.status === 'removido' && p.moderacao ? h('p', { class: 'cm-msg cm-erro' }, `Removido pela moderação. Motivo: ${p.moderacao.motivo}`) : null,
         p.status === 'em_analise' ? h('p', { class: 'cm-msg cm-info' }, 'Só você vê este post até a moderação aprovar.') : null,
-        h('div', { class: 'cm-texto' }, p.texto),
+        h('div', { class: 'cm-texto' }, comLinks(p.texto)),
         imagens(p.imagens),
         h('div', { class: 'cm-acoes' }, acoes), msg),
       h('h3', {}, 'Respostas'), respostas);
@@ -352,7 +357,7 @@ export function iniciarComunidade(raiz) {
     return h('div', { class: 'cm-resposta' },
       h('p', { class: 'cm-meta' }, `${r.autorApelido} · ${data(r.criadoEm)}`,
         r.status !== 'publicado' ? h('span', { class: 'tag' }, ROTULO_STATUS[r.status] || r.status) : null),
-      h('div', { class: 'cm-texto' }, r.texto), imagens(r.imagens), h('div', { class: 'cm-acoes' }, acoes), msg);
+      h('div', { class: 'cm-texto' }, comLinks(r.texto)), imagens(r.imagens), h('div', { class: 'cm-acoes' }, acoes), msg);
   }
 
   function formularioResposta(postId, p, caixa) {
@@ -376,7 +381,6 @@ export function iniciarComunidade(raiz) {
       if (campoIsca.value) return;
       const x = texto.value.trim();
       if (!x) return aviso(msg, 'Escreva a resposta.');
-      if (temLink(x)) return aviso(msg, 'Tire os links antes de enviar.');
       const espera = esperaEnvio(st.conta, LIMITES.intervaloResposta);
       if (espera) return aviso(msg, `Aguarde ${espera} segundos para enviar de novo.`);
       executar(enviar, msg, async () => {
