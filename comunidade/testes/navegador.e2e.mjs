@@ -143,15 +143,13 @@ try {
   await ana.waitForSelector('#cm-titulo');
   assert.equal(await ana.$('input[type=file]'), null);
 
-  passo('link é barrado no site; palavra retida avisa da análise');
+  passo('link de download avisa da análise no site');
   await zerarEspera(ana);
   await ir(ana, '#novo');
   await ana.waitForSelector('#cm-titulo');
   await digitar(ana, '#cm-titulo', 'Arquivo');
-  await digitar(ana, '#cm-texto', 'baixa em www.exemplo.com');
-  await esperar(ana, 'Links e endereços de site não são permitidos');
-  await clicar(ana, 'button', 'Publicar');
-  await esperar(ana, 'Tire os links antes de publicar');
+  await digitar(ana, '#cm-texto', 'baixa em mega.nz/arquivo');
+  await esperar(ana, 'Este texto vai para análise da moderação');
 
   passo('outro adulto lê sem conta, responde e denuncia');
   await anon.reload({ waitUntil: 'networkidle0' });

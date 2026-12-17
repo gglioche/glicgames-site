@@ -13,13 +13,8 @@ service cloud.firestore {
     function motivosDenuncia() {
       return ['direitos', 'link', 'ofensa', 'sexual', 'crianca', 'dados', 'golpe', 'outro'];
     }
-    // Links e endereços de site: bloqueados.
-    function padraoLink() {
-      return 'https?:|www[.]|[a-z0-9-]+[.](com|net|org|br|io|gg|me|xyz|ly|co|app|dev|info|site|online|link|to|cc|tk|ru|cn|be|us|tv|so|sh|nz|ws|biz|vip|top|club|store|shop|page|cloud|live|fun|space|website|click|download|zip|mov|gl|pw|ml|ga|cf)([^a-z0-9]|$)';
-    }
-    // Retenção: o envio vai para análise antes de aparecer.
     function padraoRetido() {
-      return 'bases? rea(l|is)|patch|download|baixar|baixe|mediafire|mega[.]nz|torrent|brasfoot|[.]apk|apk mod|mod apk|pirat|whats|zap zap|telegram|discord|instagram|tiktok|facebook|snapchat|meu n[uú]mero|pix([^a-z]|$)|[0-9]{2}[^0-9]{0,2}9[ .-]?[0-9]{4}[ .-]?[0-9]{4}';
+      return 'bases? rea(l|is)|patch|download|baixar|baixe|mediafire|mega[.]nz|torrent|brasfoot|[.]apk|apk mod|mod apk|pirat|whats|wa[.]me/|zap zap|telegram|t[.]me/|discord|instagram|tiktok|facebook|snapchat|meu n[uú]mero|pix([^a-z]|$)|[0-9]{2}[^0-9]{0,2}9[ .-]?[0-9]{4}[ .-]?[0-9]{4}';
     }
     function padraoApelido() { return '[A-Za-zÀ-ÖØ-öø-ÿ0-9_. -]{3,20}'; }
     function padraoApelidoReservado() { return 'glic|moderad|admin|suporte|oficial|staff|equipe'; }
@@ -60,9 +55,8 @@ service cloud.firestore {
       return a is string && a.matches(padraoApelido()) && a.trim() == a
         && !a.matches('(?i).*(' + padraoApelidoReservado() + ').*');
     }
-    function semLink(t) { return !t.matches('(?is).*(' + padraoLink() + ').*'); }
     function retido(t) { return t.matches('(?is).*(' + padraoRetido() + ').*'); }
-    function textoOk(t, min, max) { return t is string && t.size() >= min && t.size() <= max && semLink(t); }
+    function textoOk(t, min, max) { return t is string && t.size() >= min && t.size() <= max; }
 
     // ---------- Conta ----------
 

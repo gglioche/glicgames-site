@@ -209,7 +209,7 @@ export function limpar(el, ...filhos) {
 export function mensagemErro(e) {
   const codigo = e?.code || '';
   if (codigo === 'permission-denied' || codigo === 'storage/unauthorized') {
-    return 'O envio foi recusado. Confira: sem links, dentro do limite de tamanho e respeitando a espera entre envios. Se a conta foi suspensa ou precisa de autorização do responsável, o aviso aparece no topo.';
+    return 'O envio foi recusado. Confira: dentro do limite de tamanho e respeitando a espera entre envios. Se a conta foi suspensa ou precisa de autorização do responsável, o aviso aparece no topo.';
   }
   if (codigo === 'unavailable' || codigo === 'storage/retry-limit-exceeded') return 'Sem conexão com o servidor. Tente de novo em instantes.';
   if (codigo === 'resource-exhausted' || codigo === 'storage/quota-exceeded') return 'A comunidade atingiu o limite de uso por agora. Tente mais tarde.';

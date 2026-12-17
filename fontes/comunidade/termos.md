@@ -31,7 +31,7 @@ Um espaço para posts e respostas sobre cada jogo (o envio de imagens ainda não
 
 ## 6. Moderação
 
-- Links são bloqueados. Textos que citam download, contato fora da comunidade, bases com dados reais e parecidos ficam em análise antes de aparecer.
+- Links são permitidos e levam a sites que a Glic Games não controla. Textos que citam download, contato fora da comunidade (inclusive por link), bases com dados reais e parecidos ficam em análise antes de aparecer.
 - Podemos remover conteúdo e suspender contas que descumpram as Regras ou a lei, por iniciativa própria, após denúncia ou por ordem judicial.
 - Conteúdo que viole direitos de crianças e adolescentes é removido assim que identificado ou comunicado, conforme a Lei nº 15.211/2025, e casos de exploração ou abuso são comunicados às autoridades.
 - Toda remoção ou suspensão gera um aviso para o autor, na própria comunidade, com o motivo, a regra aplicada e a informação de que a análise foi feita por uma pessoa. O autor pode recorrer em até 15 dias, e respondemos em até 15 dias.
