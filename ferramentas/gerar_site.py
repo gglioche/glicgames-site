@@ -577,6 +577,9 @@ write('comunidade/index.html', page('Comunidades · Glic Games', f"""<section cl
 
 # app-ads.txt na raiz do site informado na ficha da loja (AdMob, conta pub-3127793118659038).
 write('app-ads.txt', 'google.com, pub-3127793118659038, DIRECT\n')
+# ads.txt na raiz do site (AdSense, 16/12/2026): a linha exata que o AdSense mostra na verificação do site, para os
+# anúncios dos jogos no navegador (H5 Games Ads). Mesma conta de editor do AdMob.
+write('ads.txt', 'google.com, pub-3127793118659038, DIRECT, f08c47fec0942fa0\n')
 
 write('404.html', page('Página não encontrada · Glic Games',
                        '<section class="doc"><h1>Página não encontrada</h1><p><a href="/">Voltar ao início</a></p></section>'))
