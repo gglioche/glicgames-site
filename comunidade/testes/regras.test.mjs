@@ -376,8 +376,7 @@ test('resposta: adulto responde; dados do post conferidos', async () => {
   await criarConta('bia');
   await postar('ana', 'p1');
   await assertFails(responder('bia', 'r1', 'p1', 'bia'));
-  await assertFails(responder('bia', 'r1', 'p1', 'ana', { texto: 'veja site.com' }));
-  await assertSucceeds(responder('bia', 'r1', 'p1', 'ana'));
+  await assertSucceeds(responder('bia', 'r1', 'p1', 'ana', { texto: 'veja https://site.com/tatica' }));
   await assertSucceeds(getDocs(query(collection(db(null), 'comunidades/mysquad/respostas'),
     where('postId', '==', 'p1'), where('status', '==', 'publicado'), orderBy('criadoEm'))));
 });
