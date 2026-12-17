@@ -23,7 +23,7 @@ No jogo contra a IA e com amigos no mesmo aparelho, guardamos apenas no próprio
 - Mensagens de texto do chat: guardadas por até 30 dias para apurar denúncias.
 - Voz, quando for lançada: transmitida em tempo real entre os jogadores da partida e não gravada.
 - Denúncias e punições: quem denunciou, quem foi denunciado, motivo e as mensagens recentes ligadas à denúncia.
-- Faixa etária: recebemos da Google Play apenas a faixa de idade (por exemplo, "18 anos ou mais"), sem a data de nascimento, para decidir se o chat livre e a voz podem ser liberados.
+- Faixa etária, quando o jogo passar a usar esse recurso: receberemos da Google Play apenas a faixa de idade (por exemplo, "18 anos ou mais"), sem a data de nascimento, para decidir se o chat livre e a voz podem ser liberados. Até lá, o chat online tem só frases prontas para todos.
 - Integridade do app: o Google Play Integrity informa se o app e o aparelho são originais, para evitar trapaças.
 - Dados técnicos: identificadores do aparelho e da conexão, usados para segurança, prevenção de fraude e para impedir novas contas de quem foi banido.
 
@@ -45,7 +45,7 @@ Assinaturas e compras são processadas pela Google Play. O servidor do jogo conf
 
 ## 8. Com quem compartilhamos
 
-- Google (login pelo Firebase, Google Play, AdMob, Play Integrity e o serviço de faixa etária).
+- Google (login pelo Firebase, Google Play, AdMob, Play Integrity e, quando for usado, o serviço de faixa etária).
 - Empresa de hospedagem dos servidores do jogo.
 - Autoridades, quando a lei exigir.
 
@@ -61,7 +61,7 @@ Alguns desses serviços ficam fora do Brasil; nesses casos, a transferência seg
 
 ## 10. Seus direitos
 
-Você pode pedir confirmação de tratamento, acesso, correção, exclusão, portabilidade e informações sobre compartilhamento, além de revogar consentimentos, conforme o art. 18 da LGPD. Envie o pedido para contato@glicgames.com.br. Você também pode excluir a conta pelo próprio jogo, na tela Conta, ou pedir a exclusão sem o jogo pela página https://bw.glicgames.com.br/excluir-conta. Excluir a conta não cancela a assinatura do Google Play: cancele pela Play Store.
+Você pode pedir confirmação de tratamento, acesso, correção, exclusão, portabilidade e informações sobre compartilhamento, além de revogar consentimentos, conforme o art. 18 da LGPD. Envie o pedido para contato@glicgames.com.br. Você também pode excluir a conta pelo próprio jogo, na tela Conta, ou pedir a exclusão sem o jogo pela página https://glicgames.com.br/battle-world/excluir-conta. Excluir a conta não cancela a assinatura do Google Play: cancele pela Play Store.
 
 ## 11. Crianças e adolescentes
 
