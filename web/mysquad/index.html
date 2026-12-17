@@ -15,6 +15,17 @@
   <base href="/mysquad/jogar/">
 
   <meta charset="UTF-8">
+  <!-- Segurança no navegador (17/12/2026): sem <base> nem <object> de fora, formulários só para o próprio site e
+       contra "clickjacking" (outra página pondo o jogo invisível por cima de botões dela): se o jogo for aberto dentro
+       de um quadro de outro site, a página some e tenta abrir o jogo na aba inteira. -->
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script>
+    if (window.top !== window.self) {
+      document.documentElement.style.display = 'none';
+      try { window.top.location.replace(window.self.location.href); } catch (e) {}
+    }
+  </script>
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="MySquad 2027: Football Career">
 
