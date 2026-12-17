@@ -51,8 +51,9 @@ JOGOS = [
             'Grátis com anúncios. O VIP é uma assinatura mensal: online sem energia e sem anúncios.',
         ],
         # Navegador: o que já funciona lá (16/12/2026).
-        'navegador': 'No navegador: contra a IA ou com amigos no mesmo computador, sem instalar nada. O online no '
-                     'navegador vem depois.',
+        'navegador': 'No navegador: contra a IA, com amigos no mesmo computador ou online (entrando com a conta '
+                     'Google), sem instalar nada. No navegador a energia vem do bônus grátis do dia; o vídeo e o VIP '
+                     'ficam no app Android.',
         # Página própria no site (não depende do servidor do jogo): exigência do Google Play para app com conta.
         'excluir_conta': 'excluir-conta',
         'exclusao': '''# Excluir a conta do Battle World
@@ -98,8 +99,9 @@ Mande um e-mail para contato@glicgames.com.br com o assunto **Excluir conta do B
             'Campeonatos online com os amigos, por código de convite.',
             'Grátis com anúncios. A assinatura mensal tira os anúncios.',
         ],
-        'navegador': 'No navegador: a carreira completa, sem instalar nada. Ela fica salva no próprio navegador; '
-                     'limpar os dados do site apaga a carreira. Os campeonatos online ficam no app.',
+        'navegador': 'No navegador: a carreira completa e o campeonato online (entrando com a conta Google), sem '
+                     'instalar nada. A carreira fica salva no próprio navegador; limpar os dados do site apaga a '
+                     'carreira. A assinatura é feita no app Android e vale com a mesma conta.',
         # Página própria no site (não depende do servidor do jogo): exigência do Google Play para app com conta.
         'excluir_conta': 'excluir-conta',
         'exclusao': '''# Excluir a conta do MySquad 2027
