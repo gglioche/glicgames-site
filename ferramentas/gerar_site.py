@@ -9,10 +9,6 @@ cada jogo (fontes/legal/<jogo>/*.md), exportados pelo próprio repositório do j
 Versão de navegador (16/12/2026): o build web de cada jogo fica em web/<jogo>/ (gerado no repositório do jogo
 com --base-href /<jogo>/jogar/) e é copiado para docs/<jogo>/jogar/.
 
-Comunidade (16/12/2026): uma por jogo em /<jogo>/comunidade/, mais o painel do responsável, a moderação e os textos
-legais em /comunidade/. O código fica em comunidade/ (regras do Firebase, testes e o JavaScript); o JavaScript pronto
-vem de fontes/comunidade/app.js (cd comunidade && npm install && node construir.mjs) e os textos de fontes/comunidade/*.md.
-
 Uso: python3 ferramentas/gerar_site.py
 """
 
@@ -140,82 +136,6 @@ A carreira jogada no aparelho fica no próprio aparelho e sai com a desinstalaç
 
 DOCS = (('privacidade', 'Política de Privacidade'), ('termos', 'Termos de Uso'))
 
-# Comunidade no ar: só mostra os botões e links depois que o Firebase estiver configurado (comunidade/README.md).
-# Antes disso as páginas existem, mas ninguém chega nelas pelo site.
-COMUNIDADE_NO_AR = False
-
-# Comunidade: textos em fontes/comunidade/<doc>.md, publicados em /comunidade/<doc>.
-COMUNIDADE_DOCS = (
-    ('regras', 'Regras da Comunidade'),
-    ('termos', 'Termos de Uso da Comunidade'),
-    ('privacidade', 'Aviso de Privacidade da Comunidade'),
-    ('denunciar', 'Denunciar ou notificar conteúdo'),
-    ('responsaveis', 'Guia para pais e responsáveis'),
-)
-
-# Política de segurança das páginas com conteúdo de usuários: só o nosso script e os serviços do Google/Firebase.
-CSP = ("default-src 'self'; script-src 'self' https://apis.google.com https://www.gstatic.com; "
-       "connect-src 'self' https://*.googleapis.com https://apis.google.com; "
-       "frame-src https://glic-games.firebaseapp.com https://accounts.google.com https://apis.google.com; "
-       "img-src 'self' blob: data: https://*.googleusercontent.com https://www.gstatic.com; "
-       "style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'")
-if os.environ.get('COMUNIDADE_EMULADOR'):
-    CSP = CSP.replace("connect-src 'self'", "connect-src 'self' http://127.0.0.1:9099 http://127.0.0.1:8080 http://127.0.0.1:9199")
-
-STYLE_COMUNIDADE = """
-.cm-barra { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0 16px; }
-.cm-menu { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; }
-.cm-nav { font-weight: 700; text-decoration: none; }
-.cm-muted, .cm-meta { color: var(--muted); }
-.cm-meta { font-size: 14px; display: block; }
-.cm-meta .tag { margin-left: 8px; }
-.cm-msg { padding: 10px 14px; border-radius: 10px; margin: 10px 0; border: 1px solid var(--line); }
-.cm-erro { border-color: #E5484D; color: #FFB4B4; }
-.cm-info { border-color: var(--cobalt); color: var(--text); }
-.cm-faixa > * { margin-bottom: 14px; }
-.cm-form { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
-.cm-form label { font-weight: 600; }
-.cm-form input:not([type=checkbox]):not([type=radio]):not([type=file]), .cm-form textarea, .cm-form select, .cm-decisao input, .cm-decisao select,
-.cm-permissoes select {
-  font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
-.cm-form textarea { resize: vertical; }
-.cm-linha { display: flex; gap: 10px; }
-.cm-check { font-weight: 400 !important; display: flex; gap: 8px; align-items: flex-start; }
-.cm-check input { margin-top: 5px; }
-.cm-contador { align-self: flex-end; font-size: 13px; color: var(--muted); }
-.cm-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.cm-topo h2 { margin: 0; }
-.cm-lista { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
-.cm-cartao { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; color: var(--text); text-decoration: none; }
-.cm-cartao:hover { border-color: var(--cobalt); color: var(--text); }
-.cm-titulo { display: block; font-size: 18px; }
-.cm-trecho { display: block; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
-.cm-texto { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0; }
-.cm-post h2 { margin: 0 0 4px; overflow-wrap: anywhere; }
-.cm-resposta { border-left: 3px solid var(--line); padding: 6px 0 6px 14px; }
-.cm-acoes { display: flex; gap: 16px; margin-top: 8px; }
-.cm-link { background: none; border: 0; padding: 0; color: var(--cobalt-soft); font: inherit; cursor: pointer; text-decoration: underline; }
-.cm-imagens { display: flex; gap: 10px; flex-wrap: wrap; }
-.cm-imagens img { max-width: min(100%, 420px); max-height: 420px; border-radius: 10px; border: 1px solid var(--line); display: block; }
-.cm-previas { display: flex; gap: 10px; flex-wrap: wrap; }
-.cm-previas figure { margin: 0; display: flex; flex-direction: column; gap: 4px; }
-.cm-previas img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
-.cm-arquivo { display: none; }
-.button.cm-secundario { background: transparent; border: 1px solid var(--line); color: var(--text); }
-.button.cm-perigo { background: #B4232A; }
-button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
-button.button:disabled { opacity: .6; cursor: wait; }
-.cm-dialogo { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 16px; max-width: 560px; width: calc(100% - 32px); }
-.cm-dialogo::backdrop { background: rgba(0, 0, 0, .6); }
-.cm-dialogo fieldset { border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
-.cm-codigo { font: 700 28px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; }
-.cm-maiusculas { text-transform: uppercase; letter-spacing: .12em; }
-.cm-permissoes { border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
-.cm-urgente { border-color: #E5484D; }
-.cm-item { margin-bottom: 10px; }
-.cm-aviso p { margin: 4px 0; }
-"""
-
 STYLE = """
 :root { color-scheme: dark; --bg: #0E151B; --panel: #16212A; --line: #26343F; --text: #E8ECEF; --muted: #A3B0B9;
   --cobalt: #3B5BFF; --cobalt-soft: #8FA4FF; --gold: #D9B23A; }
@@ -283,28 +203,19 @@ def inline(text):
 
 def markdown(md):
     out, items, para = [], [], []
-    tipo = ['ul']
 
     def flush():
         if para:
             out.append('<p>' + inline(' '.join(para)) + '</p>')
             para.clear()
         if items:
-            out.append(f'<{tipo[0]}>' + ''.join(f'<li>{inline(i)}</li>' for i in items) + f'</{tipo[0]}>')
+            out.append('<ul>' + ''.join(f'<li>{inline(i)}</li>' for i in items) + '</ul>')
             items.clear()
 
     for line in md.splitlines():
         s = line.strip()
-        if s.startswith('<!--') and s.endswith('-->'):
-            continue  # nota interna do texto (não vai para a página)
-        numerada = re.match(r'\d+\. (.*)', s)
         if not s:
             flush()
-        elif numerada:
-            if para or (items and tipo[0] != 'ol'):
-                flush()
-            tipo[0] = 'ol'
-            items.append(numerada.group(1))
         elif s.startswith('## '):
             flush()
             out.append(f'<h2>{inline(s[3:])}</h2>')
@@ -312,9 +223,8 @@ def markdown(md):
             flush()
             out.append(f'<h1>{inline(s[2:])}</h1>')
         elif s.startswith('- '):
-            if para or (items and tipo[0] != 'ul'):
+            if para:
                 flush()
-            tipo[0] = 'ul'
             items.append(s[2:])
         else:
             if items:
@@ -324,18 +234,18 @@ def markdown(md):
     return '\n'.join(out)
 
 
-def page(title, body, depth=0, description='', head='', style=''):
+def page(title, body, depth=0, description=''):
     up = '../' * depth
     desc = f'\n<meta name="description" content="{E(description)}">' if description else ''
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">{head}
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>{desc}
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>{STYLE}{style}</style>
+<style>{STYLE}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -381,21 +291,6 @@ def botao_jogar(jogo):
     return f'<a class="button play" href="/{jogo["id"]}/jogar/">Jogar no navegador</a>'
 
 
-def botao_comunidade(jogo, sempre=False):
-    if not (COMUNIDADE_NO_AR or sempre):
-        return ''
-    return f'<a class="button" href="/{jogo["id"]}/comunidade/">Comunidade</a>'
-
-
-def pagina_app(pagina, jogo='', robots=''):
-    """Página que abre uma tela da comunidade (o JavaScript monta o conteúdo em #comunidade)."""
-    head = f'\n<meta http-equiv="Content-Security-Policy" content="{CSP}">'
-    if robots:
-        head += f'\n<meta name="robots" content="{robots}">'
-    attrs = f' data-pagina="{pagina}"' + (f' data-jogo="{jogo}"' if jogo else '')
-    return head, attrs
-
-
 def nome_completo(jogo):
     return jogo['nome'] + (f': {jogo["subtitulo"]}' if jogo.get('subtitulo') else '')
 
@@ -427,7 +322,7 @@ for jogo in JOGOS:
 <div class="tags"><span class="tag gold">{E(jogo['situacao'])}</span><span class="tag">{E(jogo['plataformas'])}</span></div>
 <h3>{E(jogo['nome'])}</h3>
 <p>{E(jogo['resumo'])}</p>
-<div class="buttons">{botao_jogar(jogo)}<a class="button" href="/{jogo['id']}/">Conhecer o {E(jogo['nome'])}</a>{botao_comunidade(jogo)}</div>
+<div class="buttons">{botao_jogar(jogo)}<a class="button" href="/{jogo['id']}/">Conhecer o {E(jogo['nome'])}</a></div>
 </div>
 </article>""")
 inicio = f"""<section class="hero">
@@ -443,7 +338,7 @@ inicio = f"""<section class="hero">
 <h2 class="section" id="contato">Contato e suporte</h2>
 <div class="panel">
 <p>Dúvidas, problemas nos jogos e pedidos sobre seus dados: {MAILTO}</p>
-<p><a href="/suporte/">Documentos e exclusão de conta de cada jogo</a></p>{chr(10) + '<p><a href="/comunidade/">Comunidades dos jogos</a>: regras, denúncias e o painel para pais e responsáveis.</p>' if COMUNIDADE_NO_AR else ''}
+<p><a href="/suporte/">Documentos e exclusão de conta de cada jogo</a></p>
 </div>
 """
 write('index.html', page('Glic Games', inicio,
@@ -455,10 +350,6 @@ for jogo in JOGOS:
     docs = legal_docs(jogo)
     aviso = '' if docs else '<p>Termos de Uso e Política de Privacidade publicados aqui antes do lançamento.</p>'
     blocos.append(f'<h3>{E(jogo["nome"])}</h3>{aviso}{doc_links(jogo, f"/{jogo["id"]}/")}')
-if COMUNIDADE_NO_AR:
-    blocos.append('<h3>Comunidades</h3><ul class="links">' + ''.join(
-        f'<li><a href="/comunidade/{d}">{t}</a></li>' for d, t in COMUNIDADE_DOCS) +
-        '<li><a href="/comunidade/responsavel/">Painel do responsável</a></li></ul>')
 suporte = f"""<section class="doc">
 <h1>Suporte</h1>
 <p>Escreva para {MAILTO}. Atendemos dúvidas, problemas nos jogos e pedidos sobre seus dados pessoais (LGPD).</p>
@@ -477,9 +368,6 @@ for jogo in JOGOS:
     aviso = '' if docs else '<p>Termos de Uso e Política de Privacidade publicados aqui antes do lançamento.</p>'
     navegador = (f'<p>{E(jogo["navegador"])}</p><div class="buttons">{botao_jogar(jogo)}</div>'
                  if jogo.get('jogar') else '')
-    secao_comunidade = (f'<h2>Comunidade</h2>\n<p>Posts, dúvidas e táticas dos jogadores do {E(jogo["nome"])}. '
-                        f'Para ler não precisa de conta.</p>\n<div class="buttons">{botao_comunidade(jogo)}</div>\n'
-                        if COMUNIDADE_NO_AR else '')
     corpo = f"""<section class="cover">
 <img src="capa.jpg" alt="{E(jogo['capa_alt'])}" width="1024" height="500">
 </section>
@@ -489,7 +377,7 @@ for jogo in JOGOS:
 <p>{E(jogo['descricao'])}</p>
 <ul class="features">{destaques}</ul>
 {navegador}
-{secao_comunidade}<h2>Documentos e conta</h2>
+<h2>Documentos e conta</h2>
 {aviso}{doc_links(jogo, '')}
 <h2>Suporte</h2>
 <p>Escreva para {MAILTO}.</p>
@@ -514,71 +402,12 @@ for jogo in JOGOS:
         write(f'{jogo["id"]}/excluir-conta.html',
               page(f'Excluir a conta do {jogo["nome"]} · Glic Games', corpo, depth=1))
 
-# Comunidade.
-fonte_js = os.path.join(FONTES, 'comunidade', 'app.js')
-if not os.path.isfile(fonte_js):
-    raise SystemExit('Falta fontes/comunidade/app.js: cd comunidade && npm install && node construir.mjs')
-os.makedirs(os.path.join(SAIDA, 'comunidade'), exist_ok=True)
-shutil.copyfile(fonte_js, os.path.join(SAIDA, 'comunidade', 'app.js'))
-links_comunidade = ('<ul class="links">' + ''.join(f'<li><a href="/comunidade/{d}">{t}</a></li>' for d, t in COMUNIDADE_DOCS) +
-                    '<li><a href="/comunidade/responsavel/">Painel do responsável</a></li></ul>')
-SCRIPT = '<script type="module" src="/comunidade/app.js"></script>'
-NOSCRIPT = '<noscript><p>A comunidade precisa de JavaScript ligado no navegador.</p></noscript>'
-
-for jogo in JOGOS:
-    head, attrs = pagina_app('comunidade', jogo['id'])
-    corpo = f"""<section class="doc" style="max-width:none;padding-bottom:0">
-<p><a href="/{jogo['id']}/">{E(jogo['nome'])}</a></p>
-<h1>Comunidade do {E(jogo['nome'])}</h1>
-<p class="cm-muted">Antes de postar, leia as <a href="/comunidade/regras">Regras</a>. Nada de links, dados pessoais nem bases com nomes ou imagens reais.</p>
-</section>
-<div id="comunidade"{attrs}>{NOSCRIPT}</div>
-<section class="doc">{links_comunidade}</section>
-{SCRIPT}"""
-    write(f'{jogo["id"]}/comunidade/index.html',
-          page(f'Comunidade do {jogo["nome"]} · Glic Games', corpo, depth=2, head=head, style=STYLE_COMUNIDADE,
-               description=f'Comunidade dos jogadores do {jogo["nome"]}: táticas, dúvidas e sugestões.'))
-
-head, attrs = pagina_app('responsavel', robots='noindex')
-write('comunidade/responsavel/index.html', page('Painel do responsável · Comunidade · Glic Games', f"""<section class="doc" style="max-width:none;padding-bottom:0">
-<h1>Painel do responsável</h1>
-<p>Para pais, mães e responsáveis legais de menores de 18 anos que participam das comunidades dos jogos. Veja o <a href="/comunidade/responsaveis">guia para responsáveis</a>.</p>
-</section>
-<div id="comunidade"{attrs}>{NOSCRIPT}</div>
-<section class="doc">{links_comunidade}</section>
-{SCRIPT}""", depth=2, head=head, style=STYLE_COMUNIDADE))
-
-head, attrs = pagina_app('moderacao', robots='noindex, nofollow')
-write('comunidade/moderacao/index.html', page('Moderação · Comunidade · Glic Games', f"""<section class="doc" style="max-width:none;padding-bottom:0">
-<h1>Moderação</h1>
-</section>
-<div id="comunidade"{attrs}>{NOSCRIPT}</div>
-{SCRIPT}""", depth=2, head=head, style=STYLE_COMUNIDADE))
-
-for doc, titulo in COMUNIDADE_DOCS:
-    md = open(os.path.join(FONTES, 'comunidade', f'{doc}.md'), encoding='utf-8').read()
-    if '{' in md:
-        raise SystemExit(f'comunidade/{doc}: marcador sem preencher')
-    corpo = '<section class="doc">\n' + markdown(md) + f'\n{links_comunidade}\n</section>'
-    write(f'comunidade/{doc}.html', page(f'{titulo} · Glic Games', corpo, depth=1))
-
-cartoes_com = ''.join(f"""<article class="game">
-<a href="/{j['id']}/comunidade/"><img class="banner" src="/{j['id']}/capa.jpg" alt="{E(j['capa_alt'])}" width="1024" height="500"></a>
-<div class="body"><h3>Comunidade do {E(j['nome'])}</h3><div class="buttons">{botao_comunidade(j, sempre=True)}</div></div>
-</article>""" for j in JOGOS)
-write('comunidade/index.html', page('Comunidades · Glic Games', f"""<section class="doc">
-<h1>Comunidades dos jogos</h1>
-<p>Cada jogo tem a sua comunidade. Para ler não precisa de conta; para postar, entre com a conta Google. Menores de 18 anos postam com a autorização de um responsável.</p>
-</section>
-<div class="games">{cartoes_com}</div>
-<section class="doc">{links_comunidade}</section>""", depth=1))
-
 # app-ads.txt na raiz do site informado na ficha da loja (AdMob, conta pub-3127793118659038).
 write('app-ads.txt', 'google.com, pub-3127793118659038, DIRECT\n')
 
 write('404.html', page('Página não encontrada · Glic Games',
                        '<section class="doc"><h1>Página não encontrada</h1><p><a href="/">Voltar ao início</a></p></section>'))
-write('robots.txt', 'User-agent: *\nDisallow: /comunidade/moderacao/\nAllow: /\n')
+write('robots.txt', 'User-agent: *\nAllow: /\n')
 write('CNAME', DOMINIO + '\n')
 write('.nojekyll', '')
 print('Site gerado em', SAIDA)
