@@ -1,0 +1,62 @@
+rules_version = '2';
+
+// Imagens da Comunidade da Glic Games. Mesmas regras de conta do firestore.rules.
+// Leitura sempre pelo SDK com getBlob (sem URL de download), para a imagem de um post removido
+// deixar de abrir na hora e continuar guardada para recurso e para as autoridades.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function termos() { return '2026-12-16'; }
+    function jogoOk(jogo) { return jogo in ['mysquad', 'battle-world']; }
+    function logado() { return request.auth != null; }
+    function moderador() {
+      return logado() && request.auth.uid in firestore.get(/databases/(default)/documents/config/moderacao).data.uids;
+    }
+    function conta(uid) { return firestore.get(/databases/(default)/documents/contas/$(uid)).data; }
+    function post(jogo, id) { return firestore.get(/databases/(default)/documents/comunidades/$(jogo)/posts/$(id)).data; }
+    function resposta(jogo, id) {
+      return firestore.get(/databases/(default)/documents/comunidades/$(jogo)/respostas/$(id)).data;
+    }
+
+    function agoraBR() { return request.time - duration.value(3, 'h'); }
+    function idadeMeses(nasc) {
+      return agoraBR().year() * 12 + agoraBR().month()
+        - (int(nasc.split('-')[0]) * 12 + int(nasc.split('-')[1]));
+    }
+    function menor(c) { return idadeMeses(c.nascimento) < 216; }
+    function ativa(c) {
+      return (c.estado == 'ativa'
+              || (c.estado == 'banida' && c.banimento.ate != null && c.banimento.ate < request.time))
+        && c.aceite.versao == termos();
+    }
+    function podeEnviar(c, permissao) {
+      return ativa(c) && (!menor(c) || (c.responsavel != null && c.permissoes[permissao] == true));
+    }
+    function imagemOk(arquivo) {
+      return arquivo.matches('[0-3][.](webp|jpg|png)')
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(webp|jpeg|png)');
+    }
+    function visivel(dados, uid) {
+      return dados.status == 'publicado'
+        || (logado() && (request.auth.uid == uid || request.auth.uid == dados.responsavel || moderador()));
+    }
+
+    match /comunidade/{jogo}/posts/{postId}/{uid}/{arquivo} {
+      allow get: if visivel(post(jogo, postId), uid);
+      // A imagem sobe antes do post existir; o post só aceita caminhos com o uid de quem posta.
+      allow create: if logado() && request.auth.uid == uid && jogoOk(jogo) && imagemOk(arquivo)
+        && !firestore.exists(/databases/(default)/documents/comunidades/$(jogo)/posts/$(postId))
+        && podeEnviar(conta(uid), 'postar');
+      allow delete: if moderador();
+    }
+
+    match /comunidade/{jogo}/respostas/{respId}/{uid}/{arquivo} {
+      allow get: if visivel(resposta(jogo, respId), uid)
+        || (logado() && request.auth.uid == resposta(jogo, respId).responsavelDoPost);
+      allow create: if logado() && request.auth.uid == uid && jogoOk(jogo) && imagemOk(arquivo)
+        && !firestore.exists(/databases/(default)/documents/comunidades/$(jogo)/respostas/$(respId))
+        && podeEnviar(conta(uid), 'responder');
+      allow delete: if moderador();
+    }
+  }
+}
