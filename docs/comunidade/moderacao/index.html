@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://apis.google.com https://mysquad.glicgames.com.br; frame-src https://glic-games.firebaseapp.com https://accounts.google.com https://apis.google.com; img-src 'self' blob: data: https://*.googleusercontent.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Moderação · Comunidade · Glic Games</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root { color-scheme: dark; --bg: #0E151B; --panel: #16212A; --line: #26343F; --text: #E8ECEF; --muted: #A3B0B9;
+  --cobalt: #3B5BFF; --cobalt-soft: #8FA4FF; --gold: #D9B23A; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--cobalt-soft); }
+a:hover { color: #FFFFFF; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; flex-wrap: wrap; }
+.top img { height: 40px; width: auto; display: block; }
+.top nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+.top nav a:hover { color: var(--text); }
+.hero { padding: 72px 0 40px; }
+.hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin: 0 0 14px; letter-spacing: -0.01em; max-width: 20ch; }
+.hero p { color: var(--muted); font-size: 19px; max-width: 50ch; margin: 0; }
+h2.section { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 40px 0 16px; }
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.game { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.game img.banner { width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; display: block; }
+.game .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.game h3 { margin: 0; font-size: 22px; }
+.game p { margin: 0; color: var(--muted); }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted); }
+.tag.gold { border-color: var(--gold); color: var(--gold); }
+.button { display: inline-block; align-self: flex-start; margin-top: auto; padding: 10px 18px; border-radius: 10px; background: var(--cobalt);
+  color: #FFFFFF; text-decoration: none; font-weight: 700; }
+.button:hover { background: #2D49DB; color: #FFFFFF; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.buttons .button { margin-top: 0; }
+.button.play { background: var(--gold); color: #10161B; }
+.button.play:hover { background: #F0C94A; color: #10161B; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+.panel p { margin: 4px 0; }
+.panel h3 { margin: 18px 0 6px; font-size: 18px; }
+.panel h3:first-child { margin-top: 0; }
+.doc { max-width: 760px; padding: 40px 0 24px; }
+.doc h1 { font-size: 32px; line-height: 1.2; margin: 0 0 6px; }
+.doc h2 { font-size: 20px; margin: 30px 0 6px; color: var(--gold); }
+.doc li { margin: 4px 0; }
+.links { display: flex; gap: 12px 22px; flex-wrap: wrap; margin: 12px 0 0; padding: 0; list-style: none; }
+.cover img { width: 100%; height: auto; max-width: 1024px; border-radius: 16px; display: block; margin: 32px 0 8px; border: 1px solid var(--line); }
+.features { padding-left: 20px; }
+.features li { margin: 6px 0; }
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 22px 0 36px; color: var(--muted); font-size: 14px; }
+footer p { margin: 4px 0; }
+
+.cm-barra { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0 16px; }
+.cm-menu { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; }
+.cm-nav { font-weight: 700; text-decoration: none; }
+.cm-muted, .cm-meta { color: var(--muted); }
+.cm-meta { font-size: 14px; display: block; }
+.cm-meta .tag { margin-left: 8px; }
+.cm-msg { padding: 10px 14px; border-radius: 10px; margin: 10px 0; border: 1px solid var(--line); }
+.cm-erro { border-color: #E5484D; color: #FFB4B4; }
+.cm-info { border-color: var(--cobalt); color: var(--text); }
+.cm-faixa > * { margin-bottom: 14px; }
+.cm-form { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.cm-form label { font-weight: 600; }
+.cm-form input:not([type=checkbox]):not([type=radio]):not([type=file]), .cm-form textarea, .cm-form select, .cm-decisao input, .cm-decisao select,
+.cm-permissoes select {
+  font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+.cm-form textarea { resize: vertical; }
+.cm-linha { display: flex; gap: 10px; }
+.cm-check { font-weight: 400 !important; display: flex; gap: 8px; align-items: flex-start; }
+.cm-check input { margin-top: 5px; }
+.cm-contador { align-self: flex-end; font-size: 13px; color: var(--muted); }
+.cm-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cm-topo h2 { margin: 0; }
+.cm-lista { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.cm-cartao { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; color: var(--text); text-decoration: none; }
+.cm-cartao:hover { border-color: var(--cobalt); color: var(--text); }
+.cm-titulo { display: block; font-size: 18px; }
+.cm-trecho { display: block; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.cm-texto { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0; }
+.cm-post h2 { margin: 0 0 4px; overflow-wrap: anywhere; }
+.cm-resposta { border-left: 3px solid var(--line); padding: 6px 0 6px 14px; }
+.cm-acoes { display: flex; gap: 16px; margin-top: 8px; }
+.cm-link { background: none; border: 0; padding: 0; color: var(--cobalt-soft); font: inherit; cursor: pointer; text-decoration: underline; }
+.cm-imagens { display: flex; gap: 10px; flex-wrap: wrap; }
+.cm-imagens img { max-width: min(100%, 420px); max-height: 420px; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.cm-previas { display: flex; gap: 10px; flex-wrap: wrap; }
+.cm-previas figure { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.cm-previas img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.cm-arquivo { display: none; }
+.button.cm-secundario { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.button.cm-perigo { background: #B4232A; }
+button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+button.button:disabled { opacity: .6; cursor: wait; }
+.cm-dialogo { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 16px; max-width: 560px; width: calc(100% - 32px); }
+.cm-dialogo::backdrop { background: rgba(0, 0, 0, .6); }
+.cm-dialogo fieldset { border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cm-codigo { font: 700 28px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; }
+.cm-maiusculas { text-transform: uppercase; letter-spacing: .12em; }
+.cm-permissoes { border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cm-urgente { border-color: #E5484D; }
+.cm-item { margin-bottom: 10px; }
+.cm-isca { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.cm-aviso p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="/" aria-label="Glic Games, início"><img src="/glic-games.png" alt="Glic Games" width="150" height="40"></a>
+<nav aria-label="Principal"><a href="/#jogos">Jogos</a><a href="/suporte/">Suporte</a></nav>
+</div></header>
+<main class="wrap">
+<section class="doc" style="max-width:none;padding-bottom:0">
+<h1>Moderação</h1>
+</section>
+<div id="comunidade" data-pagina="moderacao"><noscript><p>A comunidade precisa de JavaScript ligado no navegador.</p></noscript></div>
+<script type="module" src="/comunidade/app.js"></script>
+</main>
+<footer><div class="wrap">
+<p>Glic Games · 70.567.846 LIVIA ANTONIO DA SILVA GLIOCHE · CNPJ 70.567.846/0001-93</p>
+<p>Contato: <a href="mailto:contato@glicgames.com.br">contato@glicgames.com.br</a></p>
+</div></footer>
+</body>
+</html>

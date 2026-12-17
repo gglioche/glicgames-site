@@ -9,3 +9,4 @@ Publicado pelo GitHub Pages a partir da pasta `docs/` (domínio em `docs/CNAME`)
   (Battle World: `python3 tools/legal/exportar_para_site.py <este repositório>/fontes/legal/battle-world`).
   Mudou o texto no app: exportar de novo e publicar o site.
 - Imagens: `fontes/imagens/` (logo e ícone da Glic Games, capas dos jogos).
+- Comunidade de cada jogo, painel do responsável e moderação: `comunidade/README.md` (Firebase; textos em `fontes/comunidade/`).
