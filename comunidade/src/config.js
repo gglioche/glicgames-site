@@ -9,6 +9,11 @@ export const FIREBASE = {
   appId: '1:985122334249:web:b2bd430adb16ec4d6b5e38',
 };
 
+// Imagens nos posts e respostas: precisam do Cloud Storage, que exige o plano Blaze do Firebase.
+// Desligadas até o Blaze (decisão do Gabriel, 16/12/2026). Para ligar: criar o Storage, publicar storage.rules e o
+// CORS (comunidade/README.md), trocar para true e gerar o site.
+export const IMAGENS = false;
+
 // Versão dos Termos e das Regras da Comunidade (igual à do firestore.rules e do storage.rules).
 export const TERMOS = '2026-12-16';
 

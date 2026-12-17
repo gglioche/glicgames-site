@@ -17,7 +17,7 @@ Ler a comunidade não exige conta. Não usamos cookies de publicidade nem de an�
 
 - Login com Google (Firebase Authentication): identificador da conta, e-mail, nome e foto da conta Google. Na comunidade aparece só o apelido.
 - Perfil: apelido, mês e ano de nascimento (não aparecem para ninguém além de você, do seu responsável e da moderação), data e versão do aceite dos Termos.
-- Conteúdo: posts, respostas e imagens, com data e hora. As imagens são reduzidas e têm os dados internos (como localização e aparelho) apagados no seu navegador antes do envio.
+- Conteúdo: posts e respostas, com data e hora. O envio de imagens ainda não está ligado; quando for, as imagens serão reduzidas e terão os dados internos (como localização e aparelho) apagados no seu navegador antes do envio.
 - Denúncias e recursos que você envia.
 - Avisos e decisões de moderação sobre o seu conteúdo ou a sua conta.
 - Registros de acesso: data e hora, endereço IP e porta de cada entrada e de cada envio, com o identificador da conta e o tipo de ação, guardados no servidor dos jogos.
@@ -35,7 +35,7 @@ Não vendemos dados, não usamos dados da comunidade para publicidade e não faz
 
 ## 5. Com quem compartilhamos
 
-- Google (Firebase Authentication, Cloud Firestore e Cloud Storage), que guarda os dados da comunidade como nosso operador.
+- Google (Firebase Authentication e Cloud Firestore), que guarda os dados da comunidade como nosso operador.
 - GitHub (GitHub Pages), que hospeda as páginas do site.
 - Oracle Cloud, onde fica o servidor dos jogos que guarda os registros de acesso.
 - Autoridades, quando a lei exigir.

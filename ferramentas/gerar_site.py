@@ -142,7 +142,7 @@ DOCS = (('privacidade', 'Política de Privacidade'), ('termos', 'Termos de Uso')
 
 # Comunidade no ar: só mostra os botões e links depois que o Firebase estiver configurado (comunidade/README.md).
 # Antes disso as páginas existem, mas ninguém chega nelas pelo site.
-COMUNIDADE_NO_AR = False
+COMUNIDADE_NO_AR = True
 
 # Comunidade: textos em fontes/comunidade/<doc>.md, publicados em /comunidade/<doc>.
 COMUNIDADE_DOCS = (

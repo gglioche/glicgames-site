@@ -13,7 +13,7 @@ Ao criar o perfil e marcar o aceite, você concorda com estes Termos, com as Reg
 
 ## 3. O que é a comunidade
 
-Um espaço para posts, respostas e imagens sobre cada jogo. Ler não exige conta. Para postar, responder e denunciar é preciso entrar com uma conta Google e criar um perfil com apelido e mês e ano de nascimento. Não há mensagens privadas entre usuários, notificações nem recomendações personalizadas: os posts aparecem do mais novo para o mais antigo. Para cumprir o Marco Civil da Internet (Lei nº 12.965/2014, art. 15), guardamos por 6 meses, em sigilo, a data, a hora, o IP e a porta de cada entrada e de cada envio de quem tem conta.
+Um espaço para posts e respostas sobre cada jogo (o envio de imagens ainda não está ligado). Ler não exige conta. Para postar, responder e denunciar é preciso entrar com uma conta Google e criar um perfil com apelido e mês e ano de nascimento. Não há mensagens privadas entre usuários, notificações nem recomendações personalizadas: os posts aparecem do mais novo para o mais antigo. Para cumprir o Marco Civil da Internet (Lei nº 12.965/2014, art. 15), guardamos por 6 meses, em sigilo, a data, a hora, o IP e a porta de cada entrada e de cada envio de quem tem conta.
 
 ## 4. Idade e responsáveis
 
@@ -26,7 +26,7 @@ Um espaço para posts, respostas e imagens sobre cada jogo. Ler não exige conta
 
 - Você é responsável pelo que publica e declara ter o direito de publicar.
 - Você nos autoriza, sem custo, a exibir, guardar e reproduzir o seu conteúdo na comunidade enquanto ele estiver publicado, e a guardá-lo pelo prazo previsto no Aviso de Privacidade.
-- As imagens são reduzidas e têm os dados internos (como localização e aparelho) apagados antes do envio.
+- Quando o envio de imagens for ligado, elas serão reduzidas e terão os dados internos (como localização e aparelho) apagados antes do envio.
 - Você pode apagar os seus posts e respostas a qualquer momento.
 
 ## 6. Moderação

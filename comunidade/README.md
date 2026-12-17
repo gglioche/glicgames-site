@@ -4,6 +4,13 @@ Posts, respostas e imagens por jogo, com Firebase (projeto `glic-games`): login 
 dados no Cloud Firestore e imagens no Cloud Storage. O site continua estático no GitHub Pages; quem protege
 os dados são as regras do Firebase, testadas no emulador.
 
+## Situação (16/12/2026)
+
+No ar sem imagens (`IMAGENS = false` em `src/config.js`): o Storage exige o plano Blaze, que ainda não foi ativado.
+Firestore: regras e índices publicados pelo Cloud Shell (conta contato@glicgames.com.br), `config/moderacao` com a
+conta g.c.glioche@gmail.com do Gabriel. Para ligar as imagens: itens 1, 3, 4 (storage), 5 e 7 abaixo, depois
+`IMAGENS = true`, `node construir.mjs` e `python3 ferramentas/gerar_site.py`.
+
 ## Páginas
 
 - `/mysquad/comunidade/` e `/battle-world/comunidade/`: posts, respostas, denúncia, avisos, recurso e conta.

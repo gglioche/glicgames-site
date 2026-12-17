@@ -1,8 +1,11 @@
 // Imagens: o navegador redesenha a foto antes de enviar. Isso tira os dados escondidos do arquivo
 // (EXIF: localização, aparelho, data) e reduz o tamanho. Só imagem; nada de outros arquivos.
 import { ref, uploadBytes } from 'firebase/storage';
-import { storage } from './base.js';
-import { LIMITES } from './config.js';
+import { storage, EMULADOR } from './base.js';
+import { LIMITES, IMAGENS } from './config.js';
+
+// Nos testes com o emulador, ?imagens liga as imagens mesmo com IMAGENS desligado.
+export const imagensLigadas = IMAGENS || (EMULADOR && new URLSearchParams(location.search).has('imagens'));
 
 const LADO_MAX = 1600;
 
@@ -61,6 +64,7 @@ export async function enviarImagens(jogo, colecao, id, uid, preparadas) {
 // Campo de anexos com prévia e botão para tirar cada imagem.
 export function campoImagens(max, h) {
   const lista = [];
+  if (!imagensLigadas) return { el: null, lista, limpar() {} };
   const previas = h('div', { class: 'cm-previas' });
   const erro = h('p', { class: 'cm-msg cm-erro', hidden: true, role: 'alert' });
   const entrada = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: max > 1, class: 'cm-arquivo' });

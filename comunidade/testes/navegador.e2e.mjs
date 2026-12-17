@@ -26,7 +26,9 @@ const falso = createServer((req, res) => {
     res.end('{"ok":true}');
   });
 }).listen(8766, '127.0.0.1');
-const Q = `?emulador&registro=${encodeURIComponent('http://127.0.0.1:8766/comunidade/registro')}`;
+// Sem &imagens a página fica como no site hoje (imagens desligadas até o Blaze).
+const SEM_IMAGENS = `?emulador&registro=${encodeURIComponent('http://127.0.0.1:8766/comunidade/registro')}`;
+const Q = `${SEM_IMAGENS}&imagens`;
 const erros = [];
 const paginas = {};
 
@@ -135,6 +137,11 @@ try {
   assert.equal(post.status, 'publicado');
   assert.equal(post.imagens.length, 1);
   assert.match(post.imagens[0], new RegExp(`^comunidade/mysquad/posts/${postId}/${uidAna}/0\\.(webp|jpg)$`));
+
+  passo('com as imagens desligadas (como no site hoje), não aparece o anexo');
+  await recarregar(ana, `/mysquad/comunidade/${SEM_IMAGENS}#novo`);
+  await ana.waitForSelector('#cm-titulo');
+  assert.equal(await ana.$('input[type=file]'), null);
 
   passo('link é barrado no site; palavra retida avisa da análise');
   await zerarEspera(ana);
