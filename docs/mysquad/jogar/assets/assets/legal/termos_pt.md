@@ -12,7 +12,8 @@ Ao tocar em "Aceito" você concorda com estes Termos e com a Política de Privac
 
 ## 3. Idade e conta
 
-- O MySquad 2027 é destinado a maiores de 18 anos.
+- O MySquad 2027 é destinado a pessoas com 13 anos ou mais.
+- Se você tem menos de 18 anos, leia estes Termos com seu pai, sua mãe ou responsável legal e só jogue, entre com a conta ou assine com a concordância dele.
 - A carreira pode ser jogada sem conta, no próprio aparelho.
 - A assinatura e os campeonatos online exigem entrar com uma conta Google. Você é responsável pelo uso da sua conta.
 

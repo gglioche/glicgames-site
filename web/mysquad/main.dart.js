@@ -24051,7 +24051,7 @@ case 3:p=d
 p=A.aO(p,"{responsavel}","70.567.846 LIVIA ANTONIO DA SILVA GLIOCHE, microempreendedora individual inscrita no CNPJ 70.567.846/0001-93, que publica o jogo como Glic Games")
 p=A.aO(p,"{titular}","70.567.846 LIVIA ANTONIO DA SILVA GLIOCHE")
 p=A.aO(p,"{email}","contato@glicgames.com.br")
-q=A.aO(p,"{versao}","2026-12-14")
+q=A.aO(p,"{versao}","2026-12-22")
 s=1
 break
 case 1:return A.D(q,r)}})
@@ -116882,7 +116882,7 @@ return new A.hH(new A.aFH(s),null,s,null)}}
 A.aFH.prototype={
 $2(a,b){var s=this.a
 if(!s.b)return B.PT
-if(s.c!=="2026-12-14")return new A.OH(s,null)
+if(s.c!=="2026-12-22")return new A.OH(s,null)
 return B.Rd},
 $S:140}
 A.a9x.prototype={
@@ -122278,12 +122278,12 @@ case 1:return A.C(p.at(-1),r)}})
 return A.E($async$mZ,r)},
 Fa(){var s=0,r=A.F(t.H),q=1,p=[],o=this,n,m,l
 var $async$Fa=A.G(function(a,b){if(a===1){p.push(b)
-s=q}for(;;)switch(s){case 0:o.c="2026-12-14"
+s=q}for(;;)switch(s){case 0:o.c="2026-12-22"
 o.G()
 q=3
 n=t.N
 s=6
-return A.x(o.a.hf("legal.json",B.X.ed(A.a5(["versao","2026-12-14","em",new A.im(Date.now(),0,!1).aRL().aRF()],n,n),null)),$async$Fa)
+return A.x(o.a.hf("legal.json",B.X.ed(A.a5(["versao","2026-12-22","em",new A.im(Date.now(),0,!1).aRL().aRF()],n,n),null)),$async$Fa)
 case 6:q=1
 s=5
 break
@@ -127353,7 +127353,7 @@ $S:701}
 A.OH.prototype={
 al(){return new A.aeG()}}
 A.aeG.prototype={
-C(a){var s=this,r=null,q=A.u("Antes de come\xe7ar",r,r,r,r,A.R(r,r,B.h,r,r,r,r,r,"BarlowCondensed",r,B.y,24,r,r,B.A,r,1.1,!0,r,r,r,r,r,r,r,r),r,r),p=A.u("Leia os Termos de Uso e a Pol\xedtica de Privacidade do MySquad 2027. Eles explicam as regras do jogo, a conta, a assinatura, os an\xfancios e o que fazemos com os seus dados.",r,r,r,r,B.z.fg(15),B.ad,r),o=t.p,n=A.b8(B.lg,A.a([new A.ar("Termos de Uso",new A.b7I(a),B.r,!0,B.Az,r),new A.ar("Pol\xedtica de Privacidade",new A.b7J(a),B.r,!0,B.AA,r)],o),B.L,6,8),m=A.dO(!1,r,!0,A.aK(A.a([A.ug(new A.b7K(s),s.d),A.bj(A.u("Li e aceito os Termos de Uso e a Pol\xedtica de Privacidade. Tenho 18 anos ou mais.",r,r,r,r,A.R(r,r,B.h,r,r,r,r,r,"Barlow",r,r,15,r,r,B.j,r,1.35,!0,r,r,r,r,r,r,r,r),r,r),1)],o),B.t,B.k,B.o),r,!0,r,r,r,r,r,r,r,new A.b7L(s),r,r,r)
+C(a){var s=this,r=null,q=A.u("Antes de come\xe7ar",r,r,r,r,A.R(r,r,B.h,r,r,r,r,r,"BarlowCondensed",r,B.y,24,r,r,B.A,r,1.1,!0,r,r,r,r,r,r,r,r),r,r),p=A.u("Leia os Termos de Uso e a Pol\xedtica de Privacidade do MySquad 2027. Eles explicam as regras do jogo, a conta, a assinatura, os an\xfancios e o que fazemos com os seus dados.",r,r,r,r,B.z.fg(15),B.ad,r),o=t.p,n=A.b8(B.lg,A.a([new A.ar("Termos de Uso",new A.b7I(a),B.r,!0,B.Az,r),new A.ar("Pol\xedtica de Privacidade",new A.b7J(a),B.r,!0,B.AA,r)],o),B.L,6,8),m=A.dO(!1,r,!0,A.aK(A.a([A.ug(new A.b7K(s),s.d),A.bj(A.u("Li e aceito os Termos de Uso e a Pol\xedtica de Privacidade. Tenho 13 anos ou mais e, se for menor de 18, tenho a concord\xe2ncia do meu respons\xe1vel.",r,r,r,r,A.R(r,r,B.h,r,r,r,r,r,"Barlow",r,r,15,r,r,B.j,r,1.35,!0,r,r,r,r,r,r,r,r),r,r),1)],o),B.t,B.k,B.o),r,!0,r,r,r,r,r,r,r,new A.b7L(s),r,r,r)
 return A.E8(r,B.aw,A.o7(!0,A.ft(A.iX(new A.cK(B.pw,new A.ac(A.a([B.S5,q,p,n,m,A.cI("Aceito",s.d?new A.b7M(s):r,B.a5t,!1)],o),12,B.t,r),r),r,B.zm,B.ap),r,r),!0))}}
 A.b7I.prototype={
 $0(){return A.biQ(this.a,B.qI)},
@@ -127382,7 +127382,7 @@ return null},
 $S:0}
 A.Xf.prototype={
 C(a){var s=null,r=t.p
-return A.aS(new A.ac(A.a([B.b69,A.u("D\xfavidas, problemas e pedidos sobre os seus dados: contato@glicgames.com.br",s,s,s,s,A.R(s,s,B.h,s,s,s,s,s,"Barlow",s,s,15,s,s,B.j,s,1.35,!0,s,s,s,s,s,s,s,s),s,s),A.u('Para excluir a conta, use o bot\xe3o "Excluir conta" do cart\xe3o Conta e assinatura. Sem o app, pe\xe7a pela p\xe1gina https://glicgames.com.br/mysquad/excluir-conta.',s,s,s,s,B.z,s,s),A.b8(B.C,A.a([new A.ar("Copiar o e-mail",new A.any(a),B.r,!0,B.a5y,s),new A.ar("Termos de Uso",new A.anz(a),B.r,!0,B.Az,s),new A.ar("Pol\xedtica de Privacidade",new A.anA(a),B.r,!0,B.AA,s)],r),B.L,6,8),A.u("Vers\xe3o dos Termos e da Pol\xedtica: 2026-12-14 \xb7 https://glicgames.com.br/mysquad/",s,s,s,s,B.m,s,s)],r),10,B.i,s),s,B.w)}}
+return A.aS(new A.ac(A.a([B.b69,A.u("D\xfavidas, problemas e pedidos sobre os seus dados: contato@glicgames.com.br",s,s,s,s,A.R(s,s,B.h,s,s,s,s,s,"Barlow",s,s,15,s,s,B.j,s,1.35,!0,s,s,s,s,s,s,s,s),s,s),A.u('Para excluir a conta, use o bot\xe3o "Excluir conta" do cart\xe3o Conta e assinatura. Sem o app, pe\xe7a pela p\xe1gina https://glicgames.com.br/mysquad/excluir-conta.',s,s,s,s,B.z,s,s),A.b8(B.C,A.a([new A.ar("Copiar o e-mail",new A.any(a),B.r,!0,B.a5y,s),new A.ar("Termos de Uso",new A.anz(a),B.r,!0,B.Az,s),new A.ar("Pol\xedtica de Privacidade",new A.anA(a),B.r,!0,B.AA,s)],r),B.L,6,8),A.u("Vers\xe3o dos Termos e da Pol\xedtica: 2026-12-22 \xb7 https://glicgames.com.br/mysquad/",s,s,s,s,B.m,s,s)],r),10,B.i,s),s,B.w)}}
 A.any.prototype={
 $0(){var s=0,r=A.F(t.H),q=this,p
 var $async$$0=A.G(function(a,b){if(a===1)return A.C(b,r)
