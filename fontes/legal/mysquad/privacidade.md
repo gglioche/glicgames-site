@@ -1,6 +1,6 @@
 # Política de Privacidade do MySquad 2027
 
-Versão 2026-12-14.
+Versão 2026-12-22.
 
 ## 1. Quem trata seus dados
 
@@ -59,7 +59,7 @@ Você pode pedir confirmação de tratamento, acesso, correção, exclusão, por
 
 ## 11. Idade
 
-O MySquad 2027 é destinado a maiores de 18 anos. Não usamos dados para publicidade direcionada por perfil.
+O MySquad 2027 é destinado a pessoas com 13 anos ou mais e não é dirigido a crianças. Quem tem menos de 18 anos deve usar o jogo com a concordância do pai, da mãe ou do responsável legal. Não usamos dados para publicidade direcionada por perfil, para nenhuma idade. Se soubermos que uma criança com menos de 13 anos criou uma conta, apagaremos a conta e os dados dela; o responsável pode pedir isso em contato@glicgames.com.br.
 
 ## 12. Segurança
 
